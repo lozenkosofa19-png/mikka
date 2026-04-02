@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НМТ Історія України 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0057B8;
+            --secondary: #FFDD00;
+            --accent: #E63946;
+            --bg: #f8f9fa;
+            --text: #212529;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        .dark-theme {
+            --bg: #1a1a2e;
+            --text: #eaeaea;
+            --card-bg: #16213e;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, #003d82 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .theme-toggle {
+            background: var(--secondary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #003d82 100%);
+            color: white;
+            padding: 4rem 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            min-width: 100px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            color: var(--secondary);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Topics Grid */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .topic-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .topic-card.completed {
+            border-left-color: #28a745;
+            background: linear-gradient(to right, rgba(40,167,69,0.1), var(--card-bg));
+        }
+
+        .topic-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .topic-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .topic-meta {
+            font-size: 0.9rem;
+            color: #6c757d;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Test Section */
+        .test-modes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .test-mode-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .test-mode-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .test-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .test-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* Quiz Interface */
+        .quiz-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .quiz-timer {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .answer-option {
+            padding: 1rem 1.5rem;
+            background: var(--bg);
+            border: 2px solid #dee2e6;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .answer-option:hover {
+            border-color: var(--primary);
+            background: rgba(0,87,184,0.05);
+        }
+
+        .answer-option.selected {
+            border-color: var(--primary);
+            background: rgba(0,87,184,0.1);
+        }
+
+        .answer-option.correct {
+            border-color: #28a745;
+            background: rgba(40,167,69,0.1);
+        }
+
+        .answer-option.wrong {
+            border-color: var(--accent);
+            background: rgba(230,57,70,0.1);
+        }
+
+        .answer-letter {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e9ecef;
+        }
+
+        /* Progress Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 400px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Map Section */
+        .map-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .ukraine-map {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: var(--radius);
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+        }
+
+        .map-region {
+            position: absolute;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            opacity: 0.8;
+        }
+
+        .map-region:hover {
+            transform: scale(1.1);
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Calculator */
+        .calculator {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, var(--primary), #003d82);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* Loading Animation */
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--card-bg);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-left: 4px solid var(--primary);
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Matching Exercise */
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .matching-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .matching-item {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 2px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .matching-item:hover {
+            border-color: var(--primary);
+        }
+
+        .matching-item.selected {
+            background: rgba(0,87,184,0.1);
+            border-color: var(--primary);
+        }
+
+        .matching-item.matched {
+            background: rgba(40,167,69,0.1);
+            border-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>🇺🇦</span>
+                <span>НМТ Історія 2026</span>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">Головна</a></li>
+                <li><a onclick="showSection('topics')">📚 Теми</a></li>
+                <li><a onclick="showSection('tests')">📝 Тести</a></li>
+                <li><a onclick="showSection('progress')">📊 Прогрес</a></li>
+                <li><a onclick="showSection('timeline')">⏱️ Хронологія</a></li>
+                <li><a onclick="showSection('calculator')">🧮 Калькулятор</a></li>
+            </ul>
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Тема</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Готуйся до НМТ з Історії України</h1>
+                <p>Все, що потрібно для успішної здачі іспиту в 2026 році</p>
+                
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Днів</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Годин</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Хвилин</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Секунд</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('topics')">
+                        📚 Почати навчання
+                    </button>
+                    <button class="btn btn-secondary" onclick="startQuickTest()">
+                        ⚡ Швидкий тест
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Всього тем</div>
+                    <div class="stat-value" id="totalTopics">25</div>
+                    <div class="badge badge-info">Оновлено 2026</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Пройдено</div>
+                    <div class="stat-value" id="completedTopics">0</div>
+                    <div class="badge badge-warning" id="progressPercent">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Середній бал</div>
+                    <div class="stat-value" id="averageScore">--</div>
+                    <div class="badge badge-success">Ціль: 180+</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Пройдено тестів</div>
+                    <div class="stat-value" id="testsTaken">0</div>
+                    <div class="badge badge-info">Всього</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">📋 Про НМТ 2026</h2>
+                <p>Національний мультипредметний тест (НМТ) 2026 — це єдиний вступний іспит для всіх вишів України. Історія України входить до обов'язкової частини тесту.</p>
+                <br>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div style="padding: 1rem; background: var(--bg); border-radius: 8px;">
+                        <strong>📝 Структура:</strong><br>
+                        20 завдань (10 база + 10 поглиблений)
+                    </div>
+                    <div style="padding: 1rem; background: var(--bg); border-radius: 8px;">
+                        <strong>⏱️ Час:</strong><br>
+                        150 хвилин на 3 предмети
+                    </div>
+                    <div style="padding: 1rem; background: var(--bg); border-radius: 8px;">
+                        <strong>🎯 Бали:</strong><br>
+                        Максимум 200 балів
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section id="topics" class="section">
+        <div class="container">
+            <h1 style="margin-bottom: 1rem;">📚 Теми програми НМТ 2026</h1>
+            <p style="color: #6c757d; margin-bottom: 2rem;">Оберіть тему для вивчення або перевірки знань</p>
+
+            <div class="topics-grid" id="topicsGrid">
+                <!-- Topics will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tests Section -->
+    <section id="tests" class="section">
+        <div class="container">
+            <h1 style="margin-bottom: 1rem;">📝 Режими тестування</h1>
+            <p style="color: #6c757d; margin-bottom: 2rem;">Оберіть режим, що відповідає вашому рівню підготовки</p>
+
+            <div class="test-modes">
+                <div class="test-mode-card" onclick="startExamMode()">
+                    <div class="test-icon">🎓</div>
+                    <div class="test-title">Режим "Екзамен"</div>
+                    <p>20 завдань, 50 хвилин, умови як на справжньому НМТ</p>
+                </div>
+                <div class="test-mode-card" onclick="startTrainingMode()">
+                    <div class="test-icon">📖</div>
+                    <div class="test-title">Режим "Тренування"</div>
+                    <p>Вибір теми, необмежений час, пояснення відповідей</p>
+                </div>
+                <div class="test-mode-card" onclick="startQuickTest()">
+                    <div class="test-icon">⚡</div>
+                    <div class="test-title">Швидкий тест</div>
+                    <p>10 випадкових запитань для перевірки знань</p>
+                </div>
+                <div class="test-mode-card" onclick="showSection('timeline')">
+                    <div class="test-icon">📅</div>
+                    <div class="test-title">Хронологія</div>
+                    <p>Інтерактивна шкала історичних подій</p>
+                </div>
+            </div>
+
+            <div id="quizArea" style="display: none;">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <div>
+                            <span class="badge badge-info">Питання <span id="currentQ">1</span> з <span id="totalQ">20</span></span>
+                        </div>
+                        <div class="quiz-timer">
+                            ⏱️ <span id="timer">50:00</span>
+                        </div>
+                    </div>
+                    
+                    <div id="questionContainer">
+                        <!-- Question will be inserted here -->
+                    </div>
+
+                    <div class="quiz-controls">
+                        <button class="btn btn-secondary" onclick="previousQuestion()">← Назад</button>
+                        <button class="btn btn-primary" onclick="nextQuestion()">Далі →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress" class="section">
+        <div class="container">
+            <h1 style="margin-bottom: 2rem;">📊 Мій прогрес</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Загальний прогрес</div>
+                    <div class="stat-value" id="overallProgress">0%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Тем вивчено</div>
+                    <div class="stat-value" id="masteredTopics">0/25</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Середній результат</div>
+                    <div class="stat-value" id="avgResult">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Днів навчання</div>
+                    <div class="stat-value" id="studyDays">1</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">⚠️ Слабкі місця</h2>
+                <p>Теми, що потребують додаткової уваги:</p>
+                <div id="weakTopics" style="margin-top: 1rem;">
+                    <p style="color: #6c757d;">Пройдіть більше тестів для аналізу</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">📈 Історія результатів</h2>
+                <div id="resultsHistory">
+                    <p style="color: #6c757d;">Результати тестів з'являться тут</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="section">
+        <div class="container">
+            <h1 style="margin-bottom: 2rem; text-align: center;">⏱️ Хронологія історії України</h1>
+            
+            <div class="timeline" id="timelineContainer">
+                <!-- Timeline items will be inserted by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="section">
+        <div class="container">
+            <h1 style="margin-bottom: 2rem; text-align: center;">🧮 Калькулятор балів НМТ</h1>
+            
+            <div class="calculator">
+                <div class="form-group">
+                    <label>Кількість правильних відповідей (з 20)</label>
+                    <input type="number" id="correctAnswers" min="0" max="20" value="15" onchange="calculateScore()">
+                </div>
+                
+                <div class="form-group">
+                    <label>Рівень складності помилок</label>
+                    <select id="errorLevel" onchange="calculateScore()">
+                        <option value="easy">Легкі помилки (базові завдання)</option>
+                        <option value="mixed" selected>Змішані (середній рівень)</option>
+                        <option value="hard">Складні помилки (поглиблений рівень)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Цільовий ВНЗ/спеціальність</label>
+                    <select id="targetUni" onchange="calculateScore()">
+                        <option value="180">Історія/Міжнародні відносини (180+)</option>
+                        <option value="160">Гуманітарні науки (160+)</option>
+                        <option value="140">Інші спеціальності (140+)</option>
+                    </select>
+                </div>
+
+                <div class="result-box">
+                    <div>Прогнозований бал:</div>
+                    <div class="result-score" id="calculatedScore">150</div>
+                    <div id="scoreMessage" style="margin-top: 1rem;">Гарний результат! Продовжуйте в тому ж дусі.</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h2 class="card-title">📋 Шкала оцінювання НМТ 2026</h2>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--primary); color: white;">
+                                <th style="padding: 1rem; text-align: left;">Тестові бали</th>
+                                <th style="padding: 1rem; text-align: left;">Оцінка</th>
+                                <th style="padding: 1rem; text-align: left;">Рівень</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 1rem;">18-20</td>
+                                <td style="padding: 1rem;">190-200</td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Відмінно</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 1rem;">15-17</td>
+                                <td style="padding: 1rem;">160-189</td>
+                                <td style="padding: 1rem;"><span class="badge badge-info">Добре</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 1rem;">12-14</td>
+                                <td style="padding: 1rem;">130-159</td>
+                                <td style="padding: 1rem;"><span class="badge badge-warning">Задовільно</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem;">Менше 12</td>
+                                <td style="padding: 1rem;">До 130</td>
+                                <td style="padding: 1rem;"><span class="badge" style="background: #f8d7da; color: #721c24;">Потребує роботи</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 НМТ Історія України. Підготовка до національного мультипредметного тесту</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Успіхів на іспиті! 🇺🇦</p>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notificationText">Повідомлення</span>
+    </div>
+
+    <script>
+        // Data
+        const topics = [
+            { id: 1, title: "Територія України у часи палеоліту, неоліту та бронзи", period: "Давня історія", difficulty: "easy", completed: false },
+            { id: 2, title: "Античні держави Північного Причорномор'я", period: "Давня історія", difficulty: "easy", completed: false },
+            { id: 3, title: "Слов'яни та їхня міграція", period: "Давня історія", difficulty: "easy", completed: false },
+            { id: 4, title: "Київська Русь: виникнення та правління Володимира Великого", period: "Середньовіччя", difficulty: "medium", completed: false },
+            { id: 5, title: "Правління Ярослава Мудрого та розквіт Київської Русі", period: "Середньовіччя", difficulty: "medium", completed: false },
+            { id: 6, title: "Монгольська навала та занепад Київської Русі", period: "Середньовіччя", difficulty: "medium", completed: false },
+            { id: 7, title: "Галицько-Волинське князівство", period: "Середньовіччя", difficulty: "medium", completed: false },
+            { id: 8, title: "Литовсько-польська доба: Королівство Руське", period: "Середньовіччя", difficulty: "medium", completed: false },
+            { id: 9, title: "Люблінська унія та Річ Посполита", period: "Середньовіччя", difficulty: "hard", completed: false },
+            { id: 10, title: "Виникнення козаччини та реєстрове козацтво", period: "Ранній модерн", difficulty: "hard", completed: false },
+            { id: 11, title: "Національно-визвольна війна під проводом Б. Хмельницького", period: "Ранній модерн", difficulty: "hard", completed: false },
+            { id: 12, title: "Гетьманщина: територіальний устрій та суспільство", period: "Ранній модерн", difficulty: "hard", completed: false },
+            { id: 13, title: "Колоніальна політика Російської імперії", period: "Новий час", difficulty: "hard", completed: false },
+            { id: 14, title: "Український національний рух XIX ст.", period: "Новий час", difficulty: "hard", completed: false },
+            { id: 15, title: "Революція 1905-1907 рр. та український рух", period: "Новий час", difficulty: "medium", completed: false },
+            { id: 16, title: "Перша світова війна та українські землі", period: "Новий час", difficulty: "hard", completed: false },
+            { id: 17, title: "Українська революція 1917-1921: УЦР та Гетьманат", period: "Новітній час", difficulty: "hard", completed: false },
+            { id: 18, title: "ЗУНР, Акт Злуки та Директорія УНР", period: "Новітній час", difficulty: "hard", completed: false },
+            { id: 19, title: "Радянська окупація: індустріалізація та колективізація", period: "Новітній час", difficulty: "hard", completed: false },
+            { id: 20, title: "Голодомор 1932-1933 років", period: "Новітній час", difficulty: "hard", completed: false },
+            { id: 21, title: "Друга світова війна на українських землях", period: "Новітній час", difficulty: "hard", completed: false },
+            { id: 22, title: "ОУН та УПА: боротьба за незалежність", period: "Новітній час", difficulty: "hard", completed: false },
+            { id: 23, title: "Дисидентський рух та 'шістдесятники'", period: "Новітній час", difficulty: "medium", completed: false },
+            { id: 24, title: "Відновлення незалежності 1991 року", period: "Сучасність", difficulty: "easy", completed: false },
+            { id: 25, title: "Помаранчева революція та Революція Гідності", period: "Сучасність", difficulty: "medium", completed: false }
+        ];
+
+        const timelineEvents = [
+            { date: "882", title: "Заснування Київської Русі", desc: "Олег Віщий переніс столицю з Новгорода до Києва" },
+            { date: "988", title: "Хрещення Русі", desc: "Князь Володимир Великий хрестив Київську Русь" },
+            { date: "1240", title: "Падіння Києва", desc: "Монгольська навала, руйнування Києва" },
+            { date: "1569", title: "Люблінська унія", desc: "Утворення Речі Посполитої" },
+            { date: "1648", title: "Національно-визвольна війна", desc: "Повстання під проводом Богдана Хмельницького" },
+            { date: "1917", title: "Українська революція", desc: "Проголошення УЦР, боротьба за незалежність" },
+            { date: "1932-1933", title: "Голодомор", desc: "Геноцид українського народу" },
+            { date: "1941", title: "Початок війни", desc: "Напад Німеччини на СРСР, окупація України" },
+            { date: "1991", title: "Незалежність", desc: "Проголошення незалежності України" },
+            { date: "2014", title: "Революція Гідності", desc: "Євромайдан, анексія Криму, війна на Донбасі" }
+        ];
+
+        const sampleQuestions = [
+            {
+                type: "single",
+                question: "У якому році відбулося хрещення Київської Русі?",
+                options: ["882 р.", "988 р.", "1019 р.", "1240 р."],
+                correct: 1,
+                explanation: "988 рік — хрещення Київської Русі за правління князя Володимира Великого."
+            },
+            {
+                type: "single",
+                question: "Хто був автором ідеї 'соборності' українських земель?",
+                options: ["Михайло Грушевський", "Тарас Шевченко", "Іван Франко", "Михайло Драгоманов"],
+                correct: 0,
+                explanation: "Михайло Грушевський розробив концепцію соборності (єдності) українських земель."
+            },
+            {
+                type: "match",
+                question: "Поставте у відповідність події та дати:",
+                pairs: [
+                    { left: "Проголошення УНР", right: "20 листопада 1917" },
+                    { left: "Акт Злуки", right: "22 січня 1919" },
+                    { left: "Люблінська унія", right: "1 липня 1569" }
+                ]
+            },
+            {
+                type: "sequence",
+                question: "Встановіть хронологічну послідовність подій:",
+                items: ["Битва під Полтавою", "Берестецька битва", "Битва під Жовтими Водами", "Битва під Конотопом"],
+                correct: [2, 1, 3, 0]
+            },
+            {
+                type: "multiple",
+                question: "Оберіть три правильні твердження про Гетьманщину:",
+                options: [
+                    "Мала власне військо",
+                    "Була повністю незалежною державою",
+                    "Керувалася гетьманом",
+                    "Мала власну судову систему",
+                    "Була ліквідована у 1654 році",
+                    "Виплачувала данину Кримському ханству"
+                ],
+                correct: [0, 2, 3],
+                explanation: "Гетьманщина мала власне військо, керувалася гетьманом та мала власну судову систему, але формально визнавала зверхність Москви."
+            }
+        ];
+
+        // State
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let quizResults = [];
+        let timerInterval = null;
+        let timeLeft = 3000; // 50 minutes in seconds
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            renderTopics();
+            renderTimeline();
+            loadProgress();
+            calculateScore();
+        });
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            showNotification('Тему змінено!');
+        }
+
+        // Countdown
+        function updateCountdown() {
+            const examDate = new Date('2026-06-20T09:00:00'); // Typical NMT date
+            const now = new Date();
+            const diff = examDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        // Render Topics
+        function renderTopics() {
+            const grid = document.getElementById('topicsGrid');
+            grid.innerHTML = topics.map(topic => `
+                <div class="topic-card ${topic.completed ? 'completed' : ''}" onclick="studyTopic(${topic.id})">
+                    <div class="topic-title">
+                        <span class="topic-number">${topic.id}</span>
+                        ${topic.title}
+                    </div>
+                    <div class="topic-meta">
+                        <span class="badge badge-${topic.difficulty === 'easy' ? 'success' : topic.difficulty === 'medium' ? 'warning' : 'info'}">
+                            ${topic.difficulty === 'easy' ? 'Легкий' : topic.difficulty === 'medium' ? 'Середній' : 'Складний'}
+                        </span>
+                        <span>${topic.period}</span>
+                        ${topic.completed ? '✅ Вивчено' : ''}
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${topic.completed ? 100 : Math.random() * 30}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function studyTopic(id) {
+            const topic = topics.find(t => t.id === id);
+            showNotification(`Відкрито тему: ${topic.title}`);
+            // Here you would open detailed study material
+        }
+
+        // Quiz Functions
+        function startExamMode() {
+            currentQuiz = {
+                mode: 'exam',
+                questions: getRandomQuestions(20),
+                answers: [],
+                score: 0
+            };
+            startQuiz();
+        }
+
+        function startTrainingMode() {
+            showNotification('Оберіть тему для тренування');
+            // Would show topic selector
+        }
+
+        function startQuickTest() {
+            currentQuiz = {
+                mode: 'quick',
+                questions: getRandomQuestions(10),
+                answers: [],
+                score: 0
+            };
+            startQuiz();
+        }
+
+        function getRandomQuestions(count) {
+            const shuffled = [...sampleQuestions].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        function startQuiz() {
+            document.querySelector('.test-modes').style.display = 'none';
+            document.getElementById('quizArea').style.display = 'block';
+            currentQuestionIndex = 0;
+            
+            if (currentQuiz.mode === 'exam') {
+                timeLeft = 3000;
+                startTimer();
+            }
+            
+            showQuestion();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function showQuestion() {
+            const q = currentQuiz.questions[currentQuestionIndex];
+            document.getElementById('currentQ').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQ').textContent = currentQuiz.questions.length;
+            
+            let html = `<div class="question">${q.question}</div><div class="answers">`;
+            
+            if (q.type === 'single') {
+                q.options.forEach((opt, idx) => {
+                    html += `
+                        <div class="answer-option" onclick="selectAnswer(${idx})">
+                            <div class="answer-letter">${String.fromCharCode(65 + idx)}</div>
+                            <div>${opt}</div>
+                        </div>
+                    `;
+                });
+            }
+            
+            html += '</div>';
+            document.getElementById('questionContainer').innerHTML = html;
+        }
+
+        function selectAnswer(index) {
+            document.querySelectorAll('.answer-option').forEach((el, i) => {
+                el.classList.toggle('selected', i === index);
+            });
+            currentQuiz.answers[currentQuestionIndex] = index;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuiz.questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            let correct = 0;
+            currentQuiz.questions.forEach((q, i) => {
+                if (q.type === 'single' && q.correct === currentQuiz.answers[i]) {
+                    correct++;
+                }
+            });
+            
+            const score = Math.round((correct / currentQuiz.questions.length) * 200);
+            currentQuiz.score = score;
+            quizResults.push(currentQuiz);
+            
+            saveProgress();
+            showResults(score);
+        }
+
+        function showResults(score) {
+            document.getElementById('questionContainer').innerHTML = `
+                <div style="text-align: center; padding: 3rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">${score >= 160 ? '🎉' : score >= 130 ? '👍' : '💪'}</div>
+                    <h2>Тест завершено!</h2>
+                    <div style="font-size: 3rem; font-weight: bold; color: var(--primary); margin: 1rem 0;">
+                        ${score} балів
+                    </div>
+                    <p>${score >= 180 ? 'Відмінний результат! Ви готові до НМТ.' : 
+                         score >= 160 ? 'Добре! Але є куди рости.' : 
+                         score >= 130 ? 'Задовільно. Потрібно більше практики.' : 
+                         'Потрібно серйозніше підготуватися.'}</p>
+                    <button class="btn btn-primary" onclick="location.reload()" style="margin-top: 2rem;">
+                        Повернутися до меню
+                    </button>
+                </div>
+            `;
+            document.querySelector('.quiz-controls').style.display = 'none';
+        }
+
+        // Timeline
+        function renderTimeline() {
+            const container = document.getElementById('timelineContainer');
+            container.innerHTML = timelineEvents.map((event, index) => `
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">${event.date}</div>
+                        <h3>${event.title}</h3>
+                        <p>${event.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Calculator
+        function calculateScore() {
+            const correct = parseInt(document.getElementById('correctAnswers').value) || 0;
+            const errorLevel = document.getElementById('errorLevel').value;
+            const target = parseInt(document.getElementById('targetUni').value);
+            
+            let baseScore = correct * 10;
+            
+            // Adjust for difficulty of mistakes
+            if (errorLevel === 'easy') baseScore += 5;
+            if (errorLevel === 'hard') baseScore -= 5;
+            
+            // Bonus for high accuracy
+            if (correct >= 18) baseScore += 10;
+            if (correct >= 15) baseScore += 5;
+            
+            const finalScore = Math.min(200, Math.max(0, baseScore));
+            
+            document.getElementById('calculatedScore').textContent = finalScore;
+            
+            const msg = document.getElementById('scoreMessage');
+            if (finalScore >= target + 20) {
+                msg.textContent = 'Чудово! Цей результат гарантує вступ на бюджет.';
+                msg.style.color = '#28a745';
+            } else if (finalScore >= target) {
+                msg.textContent = 'Добре! Ви на правильному шляху.';
+                msg.style.color = '#17a2b8';
+            } else {
+                msg.textContent = 'Потрібно покращити результат. Продовжуйте готуватися!';
+                msg.style.color = '#ffc107';
+            }
+        }
+
+        // Progress & Storage
+        function saveProgress() {
+            const progress = {
+                topics: topics,
+                results: quizResults,
+                lastVisit: new Date().toISOString()
+            };
+            localStorage.setItem('nmt_progress', JSON.stringify(progress));
+            updateStats();
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('nmt_progress');
+            if (saved) {
+                const data = JSON.parse(saved);
+                if (data.topics) {
+                    data.topics.forEach((t, i) => {
+                        if (topics[i]) topics[i].completed = t.completed;
+                    });
+                }
+                if (data.results) {
+                    quizResults = data.results;
+                }
+                renderTopics();
+                updateStats();
+            }
+        }
+
+        function updateStats() {
+            const completed = topics.filter(t => t.completed).length;
+            const total = topics.length;
+            const percent = Math.round((completed / total) * 100);
+            
+            document.getElementById('completedTopics').textContent = completed;
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('masteredTopics').textContent = `${completed}/${total}`;
+            document.getElementById('overallProgress').textContent = percent + '%';
+            document.getElementById('overallProgressBar').style.width = percent + '%';
+            document.getElementById('testsTaken').textContent = quizResults.length;
+            
+            if (quizResults.length > 0) {
+                const avg = Math.round(quizResults.reduce((a, b) => a + b.score, 0) / quizResults.length);
+                document.getElementById('averageScore').textContent = avg;
+                document.getElementById('avgResult').textContent = avg + '%';
+            }
+        }
+
+        // Utilities
+        function showNotification(text) {
+            const notif = document.getElementById('notification');
+            document.getElementById('notificationText').textContent = text;
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        // Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript,' + encodeURIComponent(`
+                self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
+                self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+            `)).catch(() => {});
+        }
+    </script>
+</body>
+</html>
